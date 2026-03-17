@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infra Observatory | Premium Monitor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#030712',
+            panel: 'rgba(17, 24, 39, 0.7)',
+            cyanlight: '#5fe1ff',
+            mint: '#78f5c8',
+            rosealert: '#ff6b86',
+          },
+          backdropBlur: { 'xs': '2px' }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-ink text-slate-200 antialiased overflow-x-hidden">
+  <div class="screen-backdrop"></div>
+
+  <main class="relative z-10 mx-auto max-w-[1600px] p-6 lg:p-10">
+    <header class="mb-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+      <div>
+        <span class="eyebrow text-cyanlight/60">System Status</span>
+        <h1 class="text-4xl font-bold tracking-tight text-white mt-1">Mapa Vivo da Arquitetura</h1>
+        <p class="text-slate-400 mt-2">Monitoramento de containers e fluxo de tráfego em tempo real.</p>
+      </div>
+
+      <div class="flex gap-4">
+        <div class="status-pill">
+          <span class="text-[10px] uppercase tracking-widest text-slate-500">Socket</span>
+          <div class="flex items-center gap-2 mt-1">
+            <span id="socket-orb" class="h-2 w-2 rounded-full bg-slate-500 animate-pulse"></span>
+            <strong id="socket-status" class="text-sm font-medium text-white">Conectando...</strong>
+          </div>
+        </div>
+        <div class="status-pill">
+          <span class="text-[10px] uppercase tracking-widest text-slate-500">Última Leitura</span>
+          <strong id="summary-updated" class="block mt-1 text-sm font-medium text-white">--:--:--</strong>
+        </div>
+      </div>
+    </header>
+
+    <div id="dashboard-layout" class="hidden grid grid-cols-12 gap-6">
+
+      <section class="col-span-12 xl:col-span-9 glass-card overflow-hidden">
+        <div class="p-6 border-b border-white/5 flex justify-between items-center">
+          <h2 class="text-lg font-semibold text-white">Topologia de Rede</h2>
+          <span class="text-xs text-slate-500">Visualização dinâmica de conexões</span>
+        </div>
+
+        <div class="network-stage relative min-h-[600px]">
+          <svg id="architecture-lines" class="absolute inset-0 w-full h-full pointer-events-none"></svg>
+
+          <div class="grid grid-cols-3 h-full p-8 gap-12 relative z-10">
+            <div id="public-zone" class="flex flex-col justify-center gap-8 items-center"></div>
+            <div id="private-zone" class="flex flex-col justify-center gap-8 items-center"></div>
+            <div id="observer-zone" class="flex flex-col justify-center gap-8 items-center"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="col-span-12 xl:col-span-3 space-y-6">
+        <section class="glass-card p-6">
+          <h3 class="text-sm font-bold uppercase tracking-widest text-cyanlight/70 mb-4">Métricas Agregadas</h3>
+          <div id="summary-grid" class="space-y-4"></div>
+        </section>
+
+        <section class="glass-card p-6">
+          <h3 class="text-sm font-bold uppercase tracking-widest text-mint/70 mb-4">Eventos Críticos</h3>
+          <div id="events-list" class="space-y-3 max-h-[400px] overflow-y-auto pr-2 custom-scroll"></div>
+        </section>
+      </aside>
+    </div>
+
+    <div id="loading-state" class="flex flex-col items-center justify-center py-40">
+      <div class="loader-ring mb-4"></div>
+      <p class="text-slate-400 animate-pulse">Sincronizando ambiente Docker...</p>
+    </div>
+  </main>
+
+  <div id="details-backdrop"
+    class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[40] hidden opacity-0 transition-opacity"></div>
+  <aside id="details-drawer"
+    class="fixed top-0 right-0 h-screen w-full max-w-md bg-ink/95 border-l border-white/10 z-[50] translate-x-full transition-transform duration-300 ease-in-out shadow-2xl">
+    <div class="p-6 flex flex-col h-full">
+      <div class="flex justify-between items-start mb-8">
+        <div>
+          <span id="drawer-badge"
+            class="px-2 py-1 rounded-md text-[10px] font-bold bg-white/10 text-white mb-2 inline-block">CONTAINER</span>
+          <h2 id="drawer-title" class="text-3xl font-bold text-white">Detalhes</h2>
+        </div>
+        <button id="drawer-close" class="text-slate-400 hover:text-white transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div id="drawer-content" class="flex-1 overflow-y-auto pr-2 custom-scroll space-y-6"></div>
+    </div>
+  </aside>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

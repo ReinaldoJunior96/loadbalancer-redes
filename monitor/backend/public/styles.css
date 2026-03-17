@@ -1,0 +1,94 @@
+/* Custom Scrollbar */
+.custom-scroll::-webkit-scrollbar { width: 4px; }
+.custom-scroll::-webkit-scrollbar-track { background: transparent; }
+.custom-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+
+.screen-backdrop {
+    position: fixed;
+    inset: 0;
+    background: 
+        radial-gradient(at 0% 0%, rgba(95, 225, 255, 0.08) 0, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(120, 245, 200, 0.05) 0, transparent 50%),
+        #030712;
+    z-index: 0;
+}
+
+.glass-card {
+    background: rgba(17, 24, 39, 0.4);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.status-pill {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 10px 20px;
+    border-radius: 16px;
+    min-width: 140px;
+}
+
+.eyebrow {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+/* Nodes Styling */
+.infra-node {
+    width: 240px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.infra-node:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(95, 221, 255, 0.4);
+    transform: translateY(-4px);
+}
+
+.node-clickable { cursor: pointer; }
+
+/* Health Indicators */
+.orb-good { background: #78f5c8; box-shadow: 0 0 12px #78f5c8; }
+.orb-warning { background: #ffbf69; box-shadow: 0 0 12px #ffbf69; }
+.orb-offline { background: #ff6b86; box-shadow: 0 0 12px #ff6b86; }
+
+/* SVG Lines */
+.flow-line { fill: none; stroke-width: 2; opacity: 0.15; transition: stroke 0.5s; }
+.flow-dash {
+    fill: none;
+    stroke-width: 2;
+    stroke-dasharray: 4, 12;
+    animation: dash-move 3s linear infinite;
+}
+
+@keyframes dash-move {
+    from { stroke-dashoffset: 60; }
+    to { stroke-dashoffset: 0; }
+}
+
+/* Loading Ring */
+.loader-ring {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(95, 225, 255, 0.1);
+    border-top-color: #5fe1ff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Detail Items */
+.detail-box {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 12px;
+    border-radius: 12px;
+}

@@ -1,0 +1,15 @@
+{
+  "name": "docker-monitor-backend",
+  "version": "1.0.0",
+  "description": "Dashboard de monitoramento em tempo real para containers Docker.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "dockerode": "^4.0.6",
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
